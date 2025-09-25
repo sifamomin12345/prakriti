@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remedic - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background-color: #f4f4f4;
+    }
+    header {
+      background: white;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #d32f2f;
+      display: flex;
+      align-items: center;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+      padding: 10px 15px;
+      transition: color 0.3s ease-in-out;
+    }
+    nav ul li a:hover {
+      color: #007BFF;
+    }
+    .hero {
+      background-color: #e3f2fd;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px;
+    }
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      width: 100%;
+      gap: 50px;
+    }
+    .text-content {
+      flex: 1;
+    }
+    .tagline {
+      font-size: 18px;
+      color: #4CAF50;
+      margin-bottom: 10px;
+    }
+    .tagline .heart-icon {
+      color: #d32f2f;
+      margin-right: 8px;
+    }
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .description {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .cta-button {
+      background-color: #007BFF;
+      color: white;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 50px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+    .cta-button:hover {
+      background-color: #0056b3;
+    }
+    .hero-image img {
+      max-width: 100%;
+      height: 450px;
+    }
+    .chatbot-fixed {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 50px;
+      font-weight: bold;
+      z-index: 999;
+      text-decoration: none;
+    }
+    .chatbot-fixed i {
+      margin-right: 5px;
+    }
+
+    #chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-message {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  word-wrap: break-word;
+}
+
+.bot-message {
+  align-self: flex-start;
+  background-color: #e0f7fa;
+  color: #333;
+}
+
+.user-message {
+  align-self: flex-end;
+  background-color: #4CAF50;
+  color: white;
+  text-align: right;
+}
+
+.bot-message-wrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.bot-message {
+    background: #f1f1f1;
+    padding: 10px 15px;
+    border-radius: 10px;
+    max-width: 70%;
+}
+
+.slider {
+  position: relative;
+  width: 500px;   /* adjust size */
+  height: 400px;  /* adjust size */
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.slides {
+  display: flex;
+  width: 100%; /* 100% × number of images (2) */
+  height: 100%;
+  animation: slide 5s infinite; /* was 5s */
+}
+
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* or 'cover' depending on preference */
+  flex-shrink: 0;
+}
+
+@keyframes slide {
+  0%   { transform: translateX(0%); }
+  40%  { transform: translateX(0%); }
+  50%  { transform: translateX(-100%); }
+  90%  { transform: translateX(-100%); }
+  100% { transform: translateX(0%); }
+}
+
+
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><strong>Prakriti Tridosha</strong></div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('home') }}"><strong>Home</strong></a></li>
+        <li><a href="{{ url_for('about') }}"><strong>About</strong></a></li>
+        <li><a href="{{ url_for('take_appointment') }}"><strong>Appointment</strong></a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="text-content">
+      <p class="tagline"><span class="heart-icon">❤️</span> Health comes first</p>
+      <h1>PrakritiMitra : Understand Your Dosha, Embrace Your Harmony</h1>
+      <p class="description">Discover Your Ayurvedic Balance. Experience our AI-driven chatbot that determines your Prakriti and offers personalized dietary guidance for holistic well-being.</p>
+      <a href="javascript:void(0);" class="cta-button" onclick="toggleChatbot()">Open Chat Bot</a>
+    </div>
+
+    <!-- Slider -->
+    <div class="hero-image slider">
+      <div class="slides">
+        <img src="{{ url_for('static', filename='images/newimg.jpg') }}" alt="Ayurvedic illustration 1">
+        <img src="{{ url_for('static', filename='images/imageslide2.png') }}" alt="Ayurvedic illustration 2">
+         
+       
+      </div> 
+    </div>
+  </div>
+</section>
+
+
+
+  <section class="py-5" style="background-color: white;">
+  <div class="container text-center">
+    <h2 class="mb-4"><strong>What We Do</strong></h2>
+    <p class="mb-5">
+      We combine ancient Ayurvedic wisdom with cutting-edge technology to provide personalized wellness guidance.
+      Our chatbot assesses your Prakriti, or constitution, and offers tailored diet and lifestyle recommendations
+      to help you achieve balance and harmony in your life.
+    </p>
+
+    <div class="row g-4">
+      <!-- Vata Card -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="fas fa-wind fa-2x text-info"></i>
+            </div>
+            <h4 class="card-title">Vata</h4>
+            <p class="card-text" style="text-align: justify;">
+              Vata is associated with the elements of air and space. It is characterized by qualities of being dry, light,
+              cold, rough, subtle, mobile, and clear. Vata is responsible for essential bodily functions such as breathing,
+              circulation, and communication between cells. When in balance, Vata individuals are creative, energetic, and
+              enthusiastic. However, an excess of Vata can lead to issues like anxiety, insomnia, and digestive problems.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pitta Card -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="fas fa-fire fa-2x text-warning"></i>
+            </div>
+            <h4 class="card-title">Pitta</h4>
+            <p class="card-text" style="text-align: justify;">
+              Pitta embodies the elements of fire and water. It exhibits qualities of being hot, sharp, oily, light, and
+              spreading. Pitta governs metabolic and transformative processes in the body, including digestion, absorption,
+              and temperature regulation. Balanced Pitta types are intelligent, courageous, and focused. Excessive Pitta can
+              manifest as irritability, inflammation, or digestive disorders.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kapha Card -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="fas fa-tint fa-2x text-primary"></i>
+            </div>
+            <h4 class="card-title">Kapha</h4>
+            <p class="card-text" style="text-align: justify;">
+              Kapha is primarily composed of earth and water elements, giving it qualities of heaviness, cold, oily, smooth,
+              and static. Kapha oversees stability, growth, and lubrication within the body. Individuals with balanced Kapha
+              are calm, strong, and compassionate. However, an excess of Kapha can lead to weight gain, lethargy, and
+              respiratory problems.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <a href="javascript:void(0);" class="chatbot-fixed" onclick="toggleChatbot()">
+    <i class="fas fa-comments"></i> Chat Bot
+  </a>
+
+ <div id="chatbot-box" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 400px; height: 550px; background: white; border: 1px solid #ccc; z-index: 9999; box-shadow: 0 0 15px rgba(0,0,0,0.3); font-size: 16px;">
+    <div style="background: #4CAF50; color: white; padding: 12px; font-size: 18px;">
+      PrakritiMitra Chatbot
+      <span style="float: right; cursor: pointer; font-size: 18px;" onclick="toggleChatbot()">✖</span>
+    </div>
+    <div id="chat-log" style="height: 400px; overflow-y: auto; padding: 12px; font-size: 15px;"></div>
+    <div style="padding: 12px;">
+      <input type="text" id="user-input" style="width: 73%; padding: 8px; font-size: 15px;" placeholder="Type here..." />
+      <button onclick="sendMessage()" style="width: 25%; padding: 8px; font-size: 15px;">Send</button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-light pt-4 mt-5">
+  <div class="container">
+    <div class="row">
+      <!-- Company Info -->
+      <div class="col-md-6 mb-3">
+        <h5>PrakritiMitra</h5>
+        <p style="margin-bottom: 5px;">
+          🌿 Your Ayurvedic Wellness Companion  
+          <br>Blending ancient wisdom with modern technology
+        </p>
+        <p style="margin-bottom: 0;">
+          📍 123 Wellness Street, Pune, Maharashtra, India
+        </p>
+        <p style="margin-bottom: 0;">
+          📞 +91 98765 43210
+        </p>
+        <p style="margin-bottom: 0;">
+          ✉ contact@prakritimitra.com
+        </p>
+      </div>
+      <!-- Location Map -->
+      <div class="col-md-6 mb-3">
+        <h5>Our Location</h5>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.291393149448!2d73.85674321527454!3d18.52043088740757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c065cf07a7f1%3A0x8f0e5c4f5e3b0f5!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1691500000000!5m2!1sen!2sin"
+          width="100%"
+          height="200"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+    <div class="text-center py-3 border-top border-light mt-3">
+      &copy; <span id="year"></span> PrakritiMitra. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+
+   
+   <script>
+  function toggleChatbot() {
+    const box = document.getElementById("chatbot-box");
+    const chatLog = document.getElementById("chat-log");
+    const input = document.getElementById("user-input");
+
+    if (box.style.display === "none") {
+      box.style.display = "block";
+      input.value = "";
+      chatLog.innerHTML = "";
+
+      fetch("/reset_chat", { method: "POST" })
+        .then(() => fetch("/chat", {   // ✅ changed to /chat
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: "about you" })
+        }))
+        .then(res => res.json())
+        .then(data => renderBotResponse(data));
+    } else {
+      box.style.display = "none";
+    }
+  }
+
+async function sendMessage() {
+    const inputEl = document.getElementById("user-input");
+    const message = inputEl.value.trim();
+    const chatLog = document.getElementById("chat-log");
+
+    if (!message) return;
+
+    // Display user message on the right
+    chatLog.innerHTML += `<div class="chat-message user-message"><strong>You:</strong> ${message}</div>`;
+
+    // Send message to backend
+    const response = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+    renderBotResponse(data);
+
+    chatLog.scrollTop = chatLog.scrollHeight;
+    inputEl.value = '';
+}
+
+let currentOptions = {}; // store current question's options
+
+function renderBotResponse(data) {
+    const chatLog = document.getElementById("chat-log");
+
+    // Always show bot text
+    let botMsgWrapper = document.createElement("div");
+    botMsgWrapper.classList.add("bot-message-wrapper");
+
+    let botMsg = document.createElement("div");
+    botMsg.classList.add("bot-message");
+    if (data.response) botMsg.innerHTML  = data.response;
+
+    botMsgWrapper.appendChild(botMsg);
+
+    // ✅ Handle optional assets → add "!" button
+    if (data.assets) {
+        const infoBtn = document.createElement("button");
+        infoBtn.innerText = "!";
+        infoBtn.title = "More info";
+        infoBtn.classList.add("btn", "btn-sm", "btn-info", "ml-2");
+        infoBtn.style.marginLeft = "8px";
+        infoBtn.onclick = () => showAssetsPopup(data.assets);
+
+        botMsgWrapper.appendChild(infoBtn);
+    }
+
+    chatLog.appendChild(botMsgWrapper);
+
+    // ✅ Render options if buttons are present
+    if (data.buttons && data.buttons.length > 0) {
+        const btnContainer = document.createElement("div");
+        btnContainer.classList.add("btn-group", "mb-2");
+
+        data.buttons.forEach(btn => {
+            const b = document.createElement("button");
+            b.classList.add("btn", "btn-outline-primary", "m-1");
+            b.innerText = btn.label;
+
+            // When clicked → send button id (option text)
+            b.onclick = () => sendButtonAnswer(btn.id);
+
+            btnContainer.appendChild(b);
+        });
+
+        chatLog.appendChild(btnContainer);
+    }
+
+    chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+function showAssetsPopup(assets) {
+    // Create overlay
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.top = "0";
+    overlay.style.left = "0";
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.backgroundColor = "rgba(0,0,0,0.6)";
+    overlay.style.display = "flex";
+    overlay.style.justifyContent = "center";
+    overlay.style.alignItems = "center";
+    overlay.style.zIndex = "9999";
+
+    // Create popup box
+    const popup = document.createElement("div");
+    popup.style.background = "#fff";
+    popup.style.padding = "20px";
+    popup.style.borderRadius = "10px";
+    popup.style.maxWidth = "500px";
+    popup.style.maxHeight = "80vh";
+    popup.style.overflowY = "auto";
+
+    // Add image
+    if (assets.images) {
+        assets.images.forEach(img => {
+            const imageEl = document.createElement("img");
+            imageEl.src = img;
+            imageEl.style.width = "100%";
+            imageEl.style.borderRadius = "8px";
+            imageEl.style.marginBottom = "10px";
+            popup.appendChild(imageEl);
+        });
+    }
+
+    // Add descriptions
+    if (assets.description) {
+        assets.description.forEach(d => {
+            const title = document.createElement("h4");
+            title.innerText = d[0];
+            popup.appendChild(title);
+
+            const desc = document.createElement("p");
+            desc.innerText = d[1];
+            desc.style.color = "#555";
+            desc.style.fontSize = "14px";
+            popup.appendChild(desc);
+        });
+    }
+
+    // Close button
+    const closeBtn = document.createElement("button");
+    closeBtn.innerText = "Close";
+    closeBtn.classList.add("btn", "btn-danger", "mt-2");
+    closeBtn.onclick = () => document.body.removeChild(overlay);
+
+    popup.appendChild(closeBtn);
+    overlay.appendChild(popup);
+    document.body.appendChild(overlay);
+}
+
+
+function toggleAssets(id) {
+    const el = document.getElementById(id);
+    if (el.style.display === "none") {
+        el.style.display = "block";
+    } else {
+        el.style.display = "none";
+    }
+}
+
+
+async function sendAnswer(optionId) {
+    const chatLog = document.getElementById("chat-log");
+    const optionLabel = currentOptions[optionId] || optionId;
+
+    //chatLog.innerHTML += `<p><strong>You:</strong> ${optionLabel}</p>`;
+    chatLog.innerHTML += `<div class="chat-message user-message"><strong>You:</strong> ${optionLabel}</div>`;
+
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: optionId })
+    });
+
+    const data = await response.json();
+    renderBotResponse(data);
+}
+
+
+  function displayBotMessage(msgData) {
+    const msgContainer = document.querySelector(".msgcontainer");
+
+    // Display text
+    const p = document.createElement("p");
+    p.innerHTML = msgData.response;
+    msgContainer.appendChild(p);
+
+    // Display buttons if available
+    if (msgData.buttons) {
+        const btnContainer = document.createElement("div");
+        btnContainer.classList.add("btn-group", "mb-2");
+
+        msgData.buttons.forEach(btn => {
+            const b = document.createElement("button");
+            b.classList.add("btn", "btn-outline-primary", "m-1");
+            b.innerText = btn.label;
+            b.onclick = () => sendMessage(btn.id);  // send the option ID
+            btnContainer.appendChild(b);
+        });
+
+        msgContainer.appendChild(btnContainer);
+    }
+}
+
+async function sendButtonAnswer(optionId) {
+    const chatLog = document.getElementById("chat-log");
+
+    // Display user choice
+    chatLog.innerHTML += `<div class="chat-message user-message"><strong>You:</strong> ${optionId}</div>`;
+
+    // Send option to backend
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: optionId })  
+    });
+
+    const data = await response.json();
+    renderBotResponse(data);
+}
+
+
+</script>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

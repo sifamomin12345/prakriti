@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Appointment</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #c9e0f8, #7db5f0), url('https://source.unsplash.com/1600x900/?clinic,doctor') no-repeat center center/cover;
+            background-blend-mode: lighten;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            width: 90%;
+            max-width: 700px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #00796b;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 45%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: #00796b;
+            outline: none;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #004d40;
+        }
+
+        @media (max-width: 600px) {
+            .form-group {
+                flex: 1 1 100%;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+   <div class="container">
+    <h2>Take Appointment</h2>
+    <form id="appointmentForm" action="{{ url_for('submit_appointment') }}" method="POST">
+        
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+        </div>
+
+          <div class="form-group ">
+            <label for="phone">Phone:</label>
+            <input type="text" name="phone" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="email">Email:</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+      
+
+
+        
+        <div class="form-group">
+            <label for="gender">Gender:</label>
+            <select name="gender" required>
+                <option disabled selected>Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="blood_group">Blood Group:</label>
+            <select name="blood_group" required>
+                <option disabled selected>Select blood group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+        </div>
+
+     
+
+        <div class="form-group">
+            <label for="prefer_date">Preferred Date:</label>
+            <input type="date" name="prefer_date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="prefer_time">Preferred Time:</label>
+            <input type="time" name="prefer_time" required>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="consultation_mode">Consultation Mode:</label>
+            <select name="consultation_mode" required>
+                <option value="Physical">Physical</option>
+                <option value="Video">Video</option>
+            </select>
+        </div>
+
+        <div class="buttons full-width">
+            <button type="submit">Submit</button>
+            <button type="button" onclick="window.location.href='{{ url_for('home') }}'">Go Back</button>
+        </div>
+    </form>
+</div>
+
+<script>
+  document.getElementById("appointmentForm").addEventListener("submit", function() {
+    // Clear form after a short delay (so request is sent first)
+    setTimeout(() => {
+      this.reset();
+    }, 500);
+  });
+</script>
+</body>
+</html>

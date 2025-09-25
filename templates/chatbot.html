@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Prakriti Chatbot</title>
+  <style>
+    body { font-family: Arial; padding: 30px; }
+    .chat-box { width: 100%; max-width: 600px; margin: auto; }
+    .chat-log { height: 400px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; background: #f9f9f9; }
+    .msg { margin: 10px 0; }
+    .bot { color: green; }
+    .user { text-align: right; }
+    input[type="text"] { width: 80%; padding: 10px; }
+    button { padding: 10px; }
+  </style>
+</head>
+<body>
+<div class="chat-box">
+  <h2>PrakritiMitra - Chatbot</h2>
+  <div class="chat-log" id="chat-log"></div>
+  <input type="text" id="user-input" placeholder="Type here..." autofocus />
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+  async function sendMessage() {
+    const input = document.getElementById("user-input");
+    const chatLog = document.getElementById("chat-log");
+    const message = input.value.trim();
+    if (!message) return;
+
+    chatLog.innerHTML += `<div class="msg user"><strong>You:</strong> ${message}</div>`;
+    input.value = "";
+
+    const res = await fetch("/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message})
+    });
+
+    const data = await res.json();
+    chatLog.innerHTML += `<div class="msg bot"><strong>Bot:</strong> ${data.reply}</div>`;
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  window.onload = () => {
+    sendMessage();  // Start with first question
+  }
+</script>
+</body>
+</html>
